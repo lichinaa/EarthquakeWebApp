@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: earthquake-web-app
+  datasource:
+    url: jdbc:postgresql://localhost:5432/earthquake
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    com.example.earthquakewebapp: INFO
+
+earthquake:
+  feed-url: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson
+  minimum-magnitude: 2.0
+  fetch-after-timestamp: 2024-01-01T00:00:00Z
